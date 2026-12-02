@@ -36,6 +36,24 @@ public class BoardPanel extends Jpanel{
         GameBoard board = game.getBoard();
         int rows = board.getRows(), cols = board.getCols();
 
+        int cellW = getWidth() / cols;
+        int cellH = getHeight() / rows;
+        int diam = Math.min(cellW, cellH) - 16;
+
+        int[][] grid = board.getGrid();
+        for(int r = 0 ; r < rows; r++)
+            for(int c = 0; c < cols; c++){
+                int x = c * cellW + (cellW- diam) / 2;
+                int y = r * cellH + (cellH - diam) / 2;
+                switch(grid[r][c])
+                {
+                    case 1:
+                    drawPiece(g2, x, y, diam, game.getHuman().getPieceColor());
+                    break;
+
+                    case 2:
+            }
+
     }
 
 
