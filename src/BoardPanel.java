@@ -4,7 +4,7 @@ import java.awt.event.*;
 
 
 
-public class BoardPanel extends Jpanel{
+public class BoardPanel extends JPanel{
     private final ConnectFourGame game;
 
     public BoardPanel(ConnectFourGame game){
