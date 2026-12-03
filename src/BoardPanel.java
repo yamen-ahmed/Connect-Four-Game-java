@@ -65,6 +65,7 @@ public class BoardPanel extends JPanel{
         if (game.isAnimating() && game.getAnimCol() >= 0 && game.getAnimColor() != null) {
             drawPiece(g2, gameAnimCol() * cellW + (cellW - diam) / 2,
                     game.AnimY(), diam, game.getAnimeColor());
+
         }
     }
 }
