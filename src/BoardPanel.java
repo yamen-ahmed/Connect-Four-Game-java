@@ -67,6 +67,7 @@ public class BoardPanel extends JPanel{
                     game.AnimY(), diam, game.getAnimeColor());
 
 
+
         }
 
     }
