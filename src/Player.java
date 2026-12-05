@@ -1,9 +1,10 @@
 import java.awt.Color;
 
-public abstract class Player{
+public abstract class Player {
     private final String name;
     private final Color pieceColor;
     private final int token;
+
     public Player(String name, Color pieceColor, int token){
         this.name = name;
         this.pieceColor = pieceColor;

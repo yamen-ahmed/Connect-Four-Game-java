@@ -1,6 +1,6 @@
 public class GameBoard{
 
-    private final int rows,cols;
+    private final int rows, cols;
     private final int[][] grid;
 
     public GameBoard(){
@@ -33,18 +33,20 @@ public class GameBoard{
     }
 
     public int findAvailableRow(int col){
-        if(col < 0 || col >= cols || grid[0][col]!= 0){
+        if(col < 0 || col >= cols || grid[0][col] != 0){
             return -1;
         }
 
         for(int r= rows - 1; r >= 0 ; r--){
-            if(grid[r][col] == 0) return r;
+            if(grid[r][col] == 0) {
+                return r;
+            }
         }
 
         return -1;
     }
 
-    public void setCall(int row, int col, int token){
+    public void setCell(int row, int col, int token){
         if(row >= 0 && row < rows && col>= 0 && col < cols){
             grid[row][col] = token;
         }
