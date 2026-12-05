@@ -39,7 +39,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
     private final JButton resetStreakBtn = new JButton("RESET STREAK"); //RESETS STREAK .
     private final JComboBox<AILevel> levelBox = new JComboBox<>(AILevel.values());
-    private final JLavel statusLb1 = new JLabel("Select AI Power & Press 'START GAME'!" , SwingConstants.CENTER);
+    private final JLabel statusLb1 = new JLabel("Select AI Power & Press 'START GAME'!" , SwingConstants.CENTER);
 
     public ConnectFourGame(String playerName){
         this.human = new HumanPlayer(playerName, new Color(255, 65, 108), 1);
@@ -67,6 +67,41 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
     public Color getAnimColor(){
         return animColor;
     }
+    public void onBoardClicked(int mouseX,int panelWidth){
+        if(!active || !humanTurn || animating)
+            return;
+        handleHumanMove(mouseX / Math.max(1, panelWidth / board.getCols())
+        );
+    }
+    private void setupUI(){
+        setTitle("Connect Four - OOP JAVA EDITION BY YAMEN & NASAR");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(860, 700);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
+
+        JPanel top = new JPanel(new GridLayout(2, 1));
+
+        top.setBackground(new Color(30, 39, 73));
+
+        top.setBorder( BorderFactory.createEmptyBorder(10, 15, 10, 15));
+
+        JPanel controls =new JPanel(new FlowLayout(FlowLayout.CENTER, 14 ,5));
+
+        controls.setOpaque(false);
+
+        styleBtn(startBtn, new Color(0, 200, 150), 14);
+
+        startBtn.addActionListener(e -> startgame());
+
+
+
+
+
+
+
+    }
+
 
 
 
