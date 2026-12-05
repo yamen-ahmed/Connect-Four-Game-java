@@ -39,7 +39,8 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
     private final JButton resetStreakBtn = new JButton("RESET STREAK"); //RESETS STREAK .
     private final JComboBox<AILevel> levelBox = new JComboBox<>(AILevel.values());
-    private final JLabel statusLb1 = new JLabel("Select AI Power & Press 'START GAME'!" , SwingConstants.CENTER);
+    private final JLabel statusLbl = new JLabel("Select AI Power & Press 'START GAME'!" , SwingConstants.CENTER);
+    private final JLabel streakLbl = new JLabel("", SwingConstants.LEFT);
 
     public ConnectFourGame(String playerName){
         this.human = new HumanPlayer(playerName, new Color(255, 65, 108), 1);
