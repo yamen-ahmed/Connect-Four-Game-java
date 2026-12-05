@@ -161,24 +161,230 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
     }
-        }
+    @Override
+    public void startGame() {
+        if (dropTimer != null && dropTimer.isRunning())
+            dropTimer.stop();
 
+        animating = false;
+        animCol = -1;
 
+        board.clearBoard();
 
+        active = true;
+        humanTurn = true;
 
+        startBtn.setText("RESTART GAME");
 
+        statusLbl.setText(
+                human.getName() + "'s Turn vs " +
+                        ai.getLevel() + " AI"
+        );
 
-
-
-
-
-
+        boardPanel.repaint();
     }
 
+    @Override
+    public void resetGame() {
+        startGame();
+    }
 
+    @Override
+    public boolean checkWin(int token) {
+        return BoardRules.hasFour(board.getGrid(), token);
+    }
 
+    @Override
+    public void recordWin(boolean isHuman) {
+        int idx = ai.getLevel().ordinal();
 
+        if (isHuman) {
+            streaks[idx][0]++;
+            streaks[idx][1] = 0;
+        } else {
+            streaks[idx][1]++;
+            streaks[idx][0] = 0;
+        }
 
+        streakLbl.setText(getStreakText());
+    }
 
+    @Override
+    public void resetStreak() {
+        int idx = ai.getLevel().ordinal();
 
+        streaks[idx][0] = 0;
+        streaks[idx][1] = 0;
+
+        streakLbl.setText(getStreakText());
+    }
+
+    @Override
+    public String getStreakText() {
+        int idx = ai.getLevel().ordinal();
+
+        return ai.getLevel() + " Streak | " +
+                human.getName() + ": " + streaks[idx][0] +
+                "  |  AI: " + streaks[idx][1];
+    }
+
+    private void animateDrop(
+            int col, int targetRow, Player player, Runnable onDone
+    ) {
+        int cellW = boardPanel.getWidth() / board.getCols();
+        int cellH = boardPanel.getHeight() / board.getRows();
+
+        int diam = Math.min(cellW, cellH) - 16;
+        int step = Math.max(18, cellH / 4);
+
+        animating = true;
+        animCol = col;
+
+        animY = (cellH - diam) / 2;
+
+        animTargetY =
+                targetRow * cellH + (cellH - diam) / 2;
+
+        animColor = player.getPieceColor();
+
+        dropTimer = new Timer(16, e -> {
+            if (animY + step < animTargetY) {
+                animY += step;
+                boardPanel.repaint();
+            } else {
+                animY = animTargetY;
+
+                dropTimer.stop();
+
+                animating = false;
+                animCol = -1;
+
+                board.setCell(
+                        targetRow, col, player.getToken()
+                );
+
+                boardPanel.repaint();
+
+                onDone.run();
+            }
+        });
+
+        dropTimer.start();
+    }
+
+    private void handleHumanMove(int col) {
+        if (!active || !humanTurn || animating)
+            return;
+
+        human.setSelectedColumn(col);
+
+        int chosenCol =
+                human.makeMove(board.getGrid());
+
+        int row = board.findAvailableRow(chosenCol);
+
+        if (row == -1)
+            return;
+
+        animateDrop(chosenCol, row, human, () -> {
+
+            if (checkWin(human.getToken())) {
+                active = false;
+                recordWin(true);
+
+                statusLbl.setText(
+                        "🎉 " + human.getName() +
+                                " WINS! Press Restart to play again."
+                );
+
+            } else if (board.isFull()) {
+                active = false;
+
+                statusLbl.setText(
+                        "It's a DRAW! Board is full."
+                );
+
+            } else {
+                humanTurn = false;
+
+                statusLbl.setText(
+                        "AI (" + ai.getLevel() +
+                                ") is calculating move..."
+                );
+
+                Timer t = new Timer(
+                        300, e -> performAIMove()
+                );
+
+                t.setRepeats(false);
+                t.start();
+            }
+        });
+    }
+
+    private void performAIMove() {
+        if (!active || animating)
+            return;
+
+        int col = ai.makeMove(board.getGrid());
+
+        int row = board.findAvailableRow(col);
+
+        if (row == -1)
+            return;
+
+        animateDrop(col, row, ai, () -> {
+
+            if (checkWin(ai.getToken())) {
+                active = false;
+                recordWin(false);
+
+                statusLbl.setText(
+                        "🤖 AI (" + ai.getLevel() +
+                                ") WINS! Press Restart to try again."
+                );
+
+            } else if (board.isFull()) {
+                active = false;
+
+                statusLbl.setText(
+                        "It's a DRAW! Board is full."
+                );
+
+            } else {
+                humanTurn = true;
+
+                statusLbl.setText(
+                        human.getName() + "'s Turn"
+                );
+            }
+        });
+    }
+
+    private static String parseNameWithScanner(String raw) {
+        if (raw == null || raw.trim().isEmpty())
+            return "Player 1";
+
+        try (Scanner sc = new Scanner(raw.trim())) {
+            return sc.hasNextLine()
+                    ? sc.nextLine().trim()
+                    : "Player 1";
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+
+            String input = JOptionPane.showInputDialog(
+                    null,
+                    "Enter your Player Name:",
+                    "Connect Four - GUI Setup",
+                    JOptionPane.PLAIN_MESSAGE
+            );
+
+            new ConnectFourGame(
+                    parseNameWithScanner(input)
+            );
+        });
+    }
 }
