@@ -264,6 +264,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
                         targetRow, col, player.getToken()
                 );
 
+
                 boardPanel.repaint();
 
                 onDone.run();
