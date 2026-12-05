@@ -54,6 +54,7 @@ public class BoardPanel extends JPanel{
 
                         drawPiece(g2, x, y, diam, game.getAI().getPieceColor());
                         break;
+
                     default:
                         g2.setColor(new Color(235, 242, 250));
                         g2.fillOval(x, y, diam, diam);
@@ -63,8 +64,8 @@ public class BoardPanel extends JPanel{
 
             }
         if (game.isAnimating() && game.getAnimCol() >= 0 && game.getAnimColor() != null) {
-            drawPiece(g2, gameAnimCol() * cellW + (cellW - diam) / 2,
-                    game.AnimY(), diam, game.getAnimeColor());
+            drawPiece(g2, game.getAnimCol() * cellW + (cellW - diam) / 2,
+                    game.getAnimY(), diam, game.getAnimColor());
         }
     }
 }

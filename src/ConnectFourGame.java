@@ -92,7 +92,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
         styleBtn(startBtn, new Color(0, 200, 150), 14);
 
-        startBtn.addActionListener(e -> startgame());
+        startBtn.addActionListener(e -> startGame());
 
         JLabel aiLbl = new JLabel("AL POWER:");
         aiLbl.setFont(new Font("SansSerif", Font.BOLD, 14 ));
@@ -105,7 +105,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
 
         levelBox.addActionListener(e -> {
-            AILevel sel = (AILevel) levelBox,getSelectedItem();
+            AILevel sel = (AILevel) levelBox.getSelectedItem();
             if (sel != null) {
                 ai.setLevel(sel);
                 streakLbl.setText(getStreakText());
@@ -381,10 +381,8 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
                     "Connect Four - GUI Setup",
                     JOptionPane.PLAIN_MESSAGE
             );
-
             new ConnectFourGame(
-                    parseNameWithScanner(input)
-            );
+                    parseNameWithScanner(input));
         });
     }
 }
