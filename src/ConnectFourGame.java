@@ -43,7 +43,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
     public ConnectFourGame(String playerName){
         this.human = new HumanPlayer(playerName, new Color(255, 65, 108), 1);
-        streakLb1.setText(getStreakText());
+        streakLbl.setText(getStreakText());
         setupUI();
     }
     public GameBoard getBoard(){
@@ -93,6 +93,79 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
         styleBtn(startBtn, new Color(0, 200, 150), 14);
 
         startBtn.addActionListener(e -> startgame());
+
+        JLabel aiLbl = new JLabel("AL POWER:");
+        aiLbl.setFont(new Font("SansSerif", Font.BOLD, 14 ));
+
+        aiLbl.setForeground(Color.WHITE);
+
+        levelBox.setSelectedItem(AILevel.HARD);
+
+        levelBox.setFont(new Font("SansSerif", Font.BOLD, 14)); // FONT
+
+
+        levelBox.addActionListener(e -> {
+            AILevel sel = (AILevel) levelBox,getSelectedItem();
+            if (sel != null) {
+                ai.setLevel(sel);
+                streakLbl.setText(getStreakText());
+
+                statusLbl.setText(
+                        "AI Power set to " + sel +
+                                ". Click Start/Restart!"
+                );
+            }
+        });
+
+        streakLbl.setFont(
+                new Font("SansSerif", Font.BOLD, 14)
+        );
+
+        streakLbl.setForeground(
+                new Color(130, 230, 255)
+        );
+
+        styleBtn(resetStreakBtn, new Color(235, 77, 75), 13);
+
+        resetStreakBtn.addActionListener(
+                e -> resetStreak()
+        );
+
+        controls.add(startBtn);
+        controls.add(aiLbl);
+        controls.add(levelBox);
+        controls.add(streakLbl);
+        controls.add(resetStreakBtn);
+
+        statusLbl.setFont(
+                new Font("SansSerif", Font.BOLD, 17)
+        );
+
+        statusLbl.setForeground(Color.WHITE);
+
+        top.add(controls);
+        top.add(statusLbl);
+
+        add(top, BorderLayout.NORTH);
+        add(boardPanel, BorderLayout.CENTER);
+
+        setVisible(true);
+    }
+
+    private void styleBtn(JButton btn, Color bg, int size) {
+        btn.setFont(
+                new Font("SansSerif", Font.BOLD, size)
+        );
+
+        btn.setBackground(bg);
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+    }
+        }
+
+
+
+
 
 
 
