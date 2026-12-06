@@ -295,7 +295,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
                 recordWin(true);
 
                 statusLbl.setText(
-                        "🎉 " + human.getName() +
+                        "🎉  " + human.getName() +
                                 " WINS! Press Restart to play again."
                 );
 
@@ -342,7 +342,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
                 recordWin(false);
 
                 statusLbl.setText(
-                        "🤖 AI (" + ai.getLevel() +
+                        "🤖 ShingHoPurush AI (" + ai.getLevel() +
                                 ") WINS! Press Restart to try again."
                 );
 
