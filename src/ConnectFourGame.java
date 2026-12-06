@@ -95,7 +95,7 @@ public class ConnectFourGame extends JFrame implements Playable, WinStreakTracke
 
         startBtn.addActionListener(e -> startGame());
 
-        JLabel aiLbl = new JLabel("AL POWER:");
+        JLabel aiLbl = new JLabel("Difficulty Level:");
         aiLbl.setFont(new Font("SansSerif", Font.BOLD, 14 ));
 
         aiLbl.setForeground(Color.WHITE);
